@@ -85,11 +85,6 @@ export default function PanoramaViewer({
     ],
   );
 
-  const handleMarkerClickRef = useRef(handleMarkerClick);
-  useEffect(() => {
-    handleMarkerClickRef.current = handleMarkerClick;
-  }, [handleMarkerClick]);
-
   const panoramaRef = useRef<string>(scene.panoramaImage);
 
   // Create viewer once on mount with initial panorama
@@ -115,7 +110,7 @@ export default function PanoramaViewer({
         MarkersPlugin,
       ) as MarkersPlugin;
       markersPluginRef.current.addEventListener("select-marker", (e) => {
-        handleMarkerClickRef.current(e.marker.id);
+        handleMarkerClick(e.marker.id);
       });
 
       viewer.addEventListener("click", (e) => {
@@ -167,6 +162,9 @@ export default function PanoramaViewer({
         viewerRef.current = null;
       }
     };
+    // Intentional: viewer is created once. handleMarkerClick is stable
+    // because all its deps (modal callbacks, onNavigate) are memoized in TourPage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Swap panorama when scene changes
@@ -253,7 +251,6 @@ export default function PanoramaViewer({
           align-items: center;
           justify-content: center;
           box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-          animation: pulse 2s ease-in-out infinite;
         }
         .marker-info {
           background: linear-gradient(135deg, #F97316, #EA580C);
@@ -276,10 +273,6 @@ export default function PanoramaViewer({
         .marker-quiz {
           background: linear-gradient(135deg, #3B82F6, #2563EB);
           color: white;
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.65; }
         }
         .psv-tooltip {
           background: rgba(0,0,0,0.85) !important;

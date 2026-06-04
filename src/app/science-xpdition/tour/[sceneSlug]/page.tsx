@@ -1,9 +1,10 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { useState, useEffect, useCallback } from "react";
+import { useParams, useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   HelpCircle,
@@ -13,34 +14,54 @@ import {
   ChevronRight,
   Grid,
   X,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/lib/auth-context';
-import ProtectedRoute from '@/components/auth/ProtectedRoute';
-import { getSceneBySlug, getNextScene, getPreviousScene, getSiblingScenes, scenes, type Scene, type Hotspot, type InfoHotspot, type VideoHotspot, type QuizHotspot } from '@/data/scenes';
-import InfoModal from '@/components/tour/InfoModal';
-import VideoModal from '@/components/tour/VideoModal';
-import QuizModal from '@/components/tour/QuizModal';
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth-context";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import {
+  getSceneBySlug,
+  getNextScene,
+  getPreviousScene,
+  getSiblingScenes,
+  scenes,
+  type Scene,
+  type Hotspot,
+  type InfoHotspot,
+  type VideoHotspot,
+  type QuizHotspot,
+} from "@/data/scenes";
+import InfoModal from "@/components/tour/InfoModal";
+import VideoModal from "@/components/tour/VideoModal";
+import QuizModal from "@/components/tour/QuizModal";
 
 const LoadingScreen = ({ title }: { title?: string }) => (
   <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white">
-    <img src="/Science%20XPdition/logo.png" alt="Science XPdition" className="w-48 mb-10 opacity-90" />
+    <img
+      src="/Science%20XPdition/logo.png"
+      alt="Science XPdition"
+      className="w-48 mb-10 opacity-90"
+    />
     <div className="relative w-20 h-20 mb-6">
       <div className="absolute inset-0 rounded-full border-4 border-stone-200" />
       <div className="absolute inset-0 rounded-full border-4 border-orange-500 border-t-transparent animate-spin" />
     </div>
     {title && (
-      <p className="text-stone-500 text-sm tracking-widest uppercase mb-1">{title}</p>
+      <p className="text-stone-500 text-sm tracking-widest uppercase mb-1">
+        {title}
+      </p>
     )}
     <p className="text-stone-400 text-xs">Loading 360° view...</p>
   </div>
 );
 
 // Dynamically import panorama viewer (requires browser APIs)
-const PanoramaViewer = dynamic(() => import('@/components/tour/PanoramaViewer'), {
-  ssr: false,
-  loading: () => <LoadingScreen />,
-});
+const PanoramaViewer = dynamic(
+  () => import("@/components/tour/PanoramaViewer"),
+  {
+    ssr: false,
+    loading: () => <LoadingScreen />,
+  },
+);
 
 function TourContent() {
   const params = useParams();
@@ -52,7 +73,10 @@ function TourContent() {
   const [showHelp, setShowHelp] = useState(false);
   const [showSceneSelector, setShowSceneSelector] = useState(false);
   const [showFirstTimeHint, setShowFirstTimeHint] = useState(false);
-  const [activeModal, setActiveModal] = useState<{ type: string; hotspot: Hotspot } | null>(null);
+  const [activeModal, setActiveModal] = useState<{
+    type: string;
+    hotspot: Hotspot;
+  } | null>(null);
   const [, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -60,7 +84,7 @@ function TourContent() {
     if (scene) {
       setCurrentScene(scene);
     } else {
-      router.push('/science-xpdition/tour/welcome-area');
+      router.push("/science-xpdition/tour/welcome-area");
     }
   }, [sceneSlug, router]);
 
@@ -69,13 +93,33 @@ function TourContent() {
     setTimeout(() => setShowFirstTimeHint(false), 4000);
   }, []);
 
-  const handleNavigate = useCallback((targetSlug: string) => {
-    router.push(`/science-xpdition/tour/${targetSlug}`);
-  }, [router]);
+  const handleNavigate = useCallback(
+    (targetSlug: string) => {
+      router.push(`/science-xpdition/tour/${targetSlug}`);
+    },
+    [router],
+  );
+
+  const handleInfoClick = useCallback(
+    (hotspot: Hotspot) => setActiveModal({ type: "info", hotspot }),
+    [],
+  );
+  const handleVideoClick = useCallback(
+    (hotspot: Hotspot) => setActiveModal({ type: "video", hotspot }),
+    [],
+  );
+  const handleAudioClick = useCallback(
+    (hotspot: Hotspot) => console.log("Audio:", hotspot),
+    [],
+  );
+  const handleQuizClick = useCallback(
+    (hotspot: Hotspot) => setActiveModal({ type: "quiz", hotspot }),
+    [],
+  );
 
   const handleLogout = async () => {
     await logout();
-    router.push('/');
+    router.push("/");
   };
 
   const toggleFullscreen = () => {
@@ -104,16 +148,19 @@ function TourContent() {
   }
 
   return (
-    <main className="fixed inset-0 bg-stone-900 overflow-hidden" onPointerDown={() => setShowFirstTimeHint(false)}>
+    <main
+      className="fixed inset-0 bg-stone-900 overflow-hidden"
+      onPointerDown={() => setShowFirstTimeHint(false)}
+    >
       {/* Panorama Viewer */}
       <PanoramaViewer
         scene={currentScene}
         onNavigate={handleNavigate}
         onReady={handleViewerReady}
-        onInfoClick={(hotspot) => setActiveModal({ type: 'info', hotspot })}
-        onVideoClick={(hotspot) => setActiveModal({ type: 'video', hotspot })}
-        onAudioClick={(hotspot) => console.log('Audio:', hotspot)}
-        onQuizClick={(hotspot) => setActiveModal({ type: 'quiz', hotspot })}
+        onInfoClick={handleInfoClick}
+        onVideoClick={handleVideoClick}
+        onAudioClick={handleAudioClick}
+        onQuizClick={handleQuizClick}
       />
 
       {/* Top Overlay */}
@@ -134,11 +181,17 @@ function TourContent() {
               </Link>
               <div className="h-6 w-px bg-white/30 hidden sm:block" />
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
-                  <span className="text-white font-bold text-xs" style={{ fontFamily: 'Oswald, sans-serif' }}>P</span>
-                </div>
+                <Image
+                  src="/paec-logo.png"
+                  alt="PAEC"
+                  width={80}
+                  height={37}
+                  className="h-8 w-auto"
+                />
                 <div className="hidden md:block">
-                  <p className="text-white text-sm font-semibold">{currentScene.title}</p>
+                  <p className="text-white text-sm font-semibold">
+                    {currentScene.title}
+                  </p>
                   <p className="text-white/60 text-xs">Science XPdition</p>
                 </div>
               </div>
@@ -187,8 +240,8 @@ function TourContent() {
                   onClick={() => handleNavigate(sibling.slug)}
                   className={`relative rounded-lg overflow-hidden flex-shrink-0 transition-all ${
                     isActive
-                      ? 'ring-2 ring-orange-500 opacity-100 scale-105'
-                      : 'opacity-60 hover:opacity-90 ring-2 ring-transparent'
+                      ? "ring-2 ring-orange-500 opacity-100 scale-105"
+                      : "opacity-60 hover:opacity-90 ring-2 ring-transparent"
                   }`}
                   style={{ width: 72, height: 48 }}
                   title={sibling.title}
@@ -257,7 +310,9 @@ function TourContent() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 animate-fade-in">
           <div className="bg-black/80 backdrop-blur-sm text-white px-6 py-4 rounded-2xl text-center">
             <p className="font-medium">Drag or swipe to explore</p>
-            <p className="text-white/70 text-sm mt-1">Tap a marker to learn more</p>
+            <p className="text-white/70 text-sm mt-1">
+              Tap a marker to learn more
+            </p>
           </div>
         </div>
       )}
@@ -265,7 +320,10 @@ function TourContent() {
       {/* Help Modal */}
       {showHelp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/70" onClick={() => setShowHelp(false)} />
+          <div
+            className="absolute inset-0 bg-black/70"
+            onClick={() => setShowHelp(false)}
+          />
           <div className="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 animate-fade-in">
             <button
               onClick={() => setShowHelp(false)}
@@ -273,17 +331,35 @@ function TourContent() {
             >
               <X className="w-5 h-5" />
             </button>
-            <h2 className="text-2xl font-bold text-stone-800 mb-6" style={{ fontFamily: 'Oswald, sans-serif' }}>
+            <h2
+              className="text-2xl font-bold text-stone-800 mb-6"
+              style={{ fontFamily: "Oswald, sans-serif" }}
+            >
               How To Explore
             </h2>
             <div className="space-y-4">
               {[
-                { title: 'Look Around', desc: 'Click and drag your mouse, or swipe on touchscreens' },
-                { title: 'Zoom', desc: 'Use scroll wheel or pinch gestures' },
-                { title: 'Information Markers', desc: 'Orange circles show educational content' },
-                { title: 'Video Markers', desc: 'Red circles play educational videos' },
-                { title: 'Navigation Markers', desc: 'Teal arrows move to connected areas' },
-                { title: 'Quiz Markers', desc: 'Blue circles test your knowledge' },
+                {
+                  title: "Look Around",
+                  desc: "Click and drag your mouse, or swipe on touchscreens",
+                },
+                { title: "Zoom", desc: "Use scroll wheel or pinch gestures" },
+                {
+                  title: "Information Markers",
+                  desc: "Orange circles show educational content",
+                },
+                {
+                  title: "Video Markers",
+                  desc: "Red circles play educational videos",
+                },
+                {
+                  title: "Navigation Markers",
+                  desc: "Teal arrows move to connected areas",
+                },
+                {
+                  title: "Quiz Markers",
+                  desc: "Blue circles test your knowledge",
+                },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-3">
                   <div className="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0" />
@@ -307,11 +383,17 @@ function TourContent() {
       {/* Scene Selector Modal */}
       {showSceneSelector && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/70" onClick={() => setShowSceneSelector(false)} />
+          <div
+            className="absolute inset-0 bg-black/70"
+            onClick={() => setShowSceneSelector(false)}
+          />
           <div className="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden animate-fade-in">
             <div className="p-6 border-b border-stone-100">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-stone-800" style={{ fontFamily: 'Oswald, sans-serif' }}>
+                <h2
+                  className="text-2xl font-bold text-stone-800"
+                  style={{ fontFamily: "Oswald, sans-serif" }}
+                >
                   Select An Area
                 </h2>
                 <button
@@ -333,8 +415,8 @@ function TourContent() {
                     }}
                     className={`p-4 rounded-xl text-left transition-all ${
                       scene.slug === currentScene.slug
-                        ? 'bg-orange-100 border-2 border-orange-500'
-                        : 'bg-stone-50 border-2 border-transparent hover:border-orange-200'
+                        ? "bg-orange-100 border-2 border-orange-500"
+                        : "bg-stone-50 border-2 border-transparent hover:border-orange-200"
                     }`}
                   >
                     <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center mb-3">
@@ -342,8 +424,12 @@ function TourContent() {
                         {scenes.indexOf(scene) + 1}
                       </span>
                     </div>
-                    <p className="font-semibold text-stone-800">{scene.title}</p>
-                    <p className="text-stone-500 text-sm mt-1">{scene.shortDescription}</p>
+                    <p className="font-semibold text-stone-800">
+                      {scene.title}
+                    </p>
+                    <p className="text-stone-500 text-sm mt-1">
+                      {scene.shortDescription}
+                    </p>
                   </button>
                 ))}
               </div>
@@ -353,7 +439,7 @@ function TourContent() {
       )}
 
       {/* Info Modal */}
-      {activeModal?.type === 'info' && (
+      {activeModal?.type === "info" && (
         <InfoModal
           hotspot={activeModal.hotspot as InfoHotspot}
           onClose={() => setActiveModal(null)}
@@ -361,7 +447,7 @@ function TourContent() {
       )}
 
       {/* Video Modal */}
-      {activeModal?.type === 'video' && (
+      {activeModal?.type === "video" && (
         <VideoModal
           hotspot={activeModal.hotspot as VideoHotspot}
           onClose={() => setActiveModal(null)}
@@ -369,7 +455,7 @@ function TourContent() {
       )}
 
       {/* Quiz Modal */}
-      {activeModal?.type === 'quiz' && (
+      {activeModal?.type === "quiz" && (
         <QuizModal
           hotspot={activeModal.hotspot as QuizHotspot}
           onClose={() => setActiveModal(null)}
