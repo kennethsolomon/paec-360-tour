@@ -240,9 +240,11 @@ export default function PanoramaViewer({
       <style jsx global>{`
         .marker-wrapper {
           cursor: pointer;
-          transition: transform 0.2s ease;
+          will-change: transform;
+          animation: pulse 2s ease-in-out infinite;
         }
         .marker-wrapper:hover {
+          animation: none;
           transform: scale(1.2);
         }
         .marker-info,
@@ -257,7 +259,6 @@ export default function PanoramaViewer({
           align-items: center;
           justify-content: center;
           box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-          animation: pulse 2s infinite;
         }
         .marker-info {
           background: linear-gradient(135deg, #F97316, #EA580C);
@@ -282,8 +283,8 @@ export default function PanoramaViewer({
           color: white;
         }
         @keyframes pulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
-          50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.12); }
         }
         .psv-tooltip {
           background: rgba(0,0,0,0.85) !important;
