@@ -48,6 +48,11 @@ export default function PanoramaViewer({
   const onReadyRef = useRef(onReady);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [clickCoords, setClickCoords] = useState<{
+    yaw: number;
+    pitch: number;
+  } | null>(null);
+  const coordTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     onReadyRef.current = onReady;
@@ -124,6 +129,15 @@ export default function PanoramaViewer({
           zoom: Math.min(currentZoom + 20, 80),
           speed: "400ms",
         });
+        // Dev coordinate picker — shows yaw/pitch on click for placing markers
+        if (process.env.NODE_ENV === "development") {
+          setClickCoords({
+            yaw: Math.round(e.data.yaw * 1000) / 1000,
+            pitch: Math.round(e.data.pitch * 1000) / 1000,
+          });
+          if (coordTimerRef.current) clearTimeout(coordTimerRef.current);
+          coordTimerRef.current = setTimeout(() => setClickCoords(null), 5000);
+        }
       });
 
       // Defer setPanorama to the next paint so the WebGL context is fully
@@ -258,6 +272,11 @@ export default function PanoramaViewer({
         </div>
       )}
       <div ref={containerRef} className="absolute inset-0" />
+      {clickCoords && process.env.NODE_ENV === "development" && (
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 bg-black/80 text-white text-xs font-mono px-4 py-2 rounded-xl pointer-events-none">
+          yaw: {clickCoords.yaw} &nbsp; pitch: {clickCoords.pitch}
+        </div>
+      )}
       <style jsx global>{`
         .marker-wrapper {
           cursor: pointer;
