@@ -1,47 +1,16 @@
-'use client';
+"use client";
 
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Play, ArrowLeft, LogOut } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/lib/auth-context';
-import ProtectedRoute from '@/components/auth/ProtectedRoute';
-import { sceneGroups } from '@/data/scenes';
+import Image from "next/image";
+import Link from "next/link";
+import { Play } from "lucide-react";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import { sceneGroups } from "@/data/scenes";
+import AppHeader from "@/components/layout/AppHeader";
 
 function ZoneGalleryContent() {
-  const { logout } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/');
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-stone-950">
-      {/* Nav */}
-      <nav className="bg-orange-500 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-orange-600 gap-1">
-                <ArrowLeft className="w-4 h-4" />
-                <span className="hidden sm:inline">Back</span>
-              </Button>
-            </Link>
-            <Image src="/paec-logo.png" alt="PAEC" width={120} height={56} className="h-8 w-auto" priority />
-          </div>
-          <Button
-            onClick={handleLogout}
-            variant="ghost"
-            className="text-white hover:bg-orange-600 gap-2"
-          >
-            <LogOut className="w-4 h-4" />
-            <span className="hidden sm:inline">Logout</span>
-          </Button>
-        </div>
-      </nav>
+      <AppHeader logoHref="/dashboard" />
 
       {/* Hero */}
       <div className="relative h-56 sm:h-72 md:h-80 flex-shrink-0">
@@ -53,7 +22,10 @@ function ZoneGalleryContent() {
           priority
         />
         <div className="absolute inset-0 bg-black/55 flex flex-col items-center justify-center text-center px-4">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2" style={{ fontFamily: 'Oswald, sans-serif' }}>
+          <h1
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2"
+            style={{ fontFamily: "Oswald, sans-serif" }}
+          >
             Science XPdition
           </h1>
           <p className="text-white/80 text-sm sm:text-base max-w-md">
@@ -87,18 +59,25 @@ function ZoneGalleryContent() {
               </div>
 
               <div className="absolute top-2 left-2 w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">{index + 1}</span>
+                <span className="text-white text-xs font-bold">
+                  {index + 1}
+                </span>
               </div>
 
               {/* Sub-scene count badge */}
               {group.sceneSlugs.length > 1 && (
                 <div className="absolute top-2 right-2 bg-black/60 rounded-full px-2 py-0.5">
-                  <span className="text-white text-xs">{group.sceneSlugs.length} views</span>
+                  <span className="text-white text-xs">
+                    {group.sceneSlugs.length} views
+                  </span>
                 </div>
               )}
 
               <div className="absolute bottom-0 left-0 right-0 p-2">
-                <p className="text-white text-xs sm:text-sm font-semibold leading-tight" style={{ fontFamily: 'Oswald, sans-serif' }}>
+                <p
+                  className="text-white text-xs sm:text-sm font-semibold leading-tight"
+                  style={{ fontFamily: "Oswald, sans-serif" }}
+                >
                   {group.title}
                 </p>
               </div>

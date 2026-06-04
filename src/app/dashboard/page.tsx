@@ -1,45 +1,19 @@
-'use client';
+"use client";
 
-import { useAuth } from '@/lib/auth-context';
-import ProtectedRoute from '@/components/auth/ProtectedRoute';
-import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { Play, LogOut } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useAuth } from "@/lib/auth-context";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import Link from "next/link";
+import Image from "next/image";
+import { Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import AppHeader from "@/components/layout/AppHeader";
 
 function DashboardContent() {
-  const { user, logout } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/');
-  };
+  const { user } = useAuth();
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF]">
-      {/* Navigation */}
-      <nav className="bg-orange-500">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-          <Image
-            src="/paec-logo.png"
-            alt="PAEC"
-            width={150}
-            height={70}
-            className="h-10 w-auto"
-            priority
-          />
-          <Button
-            onClick={handleLogout}
-            variant="ghost"
-            className="text-white hover:bg-orange-600 hover:text-white gap-2"
-          >
-            <LogOut className="w-4 h-4" />
-            <span className="hidden sm:inline">Logout</span>
-          </Button>
-        </div>
-      </nav>
+      <AppHeader />
 
       {/* Main content */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-8">
@@ -56,12 +30,16 @@ function DashboardContent() {
 
           {/* Buttons — stacked on mobile, row on sm+ */}
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <Link href="/welcome-video" target="_blank" className="w-full sm:w-auto">
+            <Link
+              href="/welcome-video"
+              target="_blank"
+              className="w-full sm:w-auto"
+            >
               <Button
                 variant="outline"
                 className="w-full sm:w-auto rounded-full px-8 py-6 text-base font-semibold border-stone-300 text-stone-700 hover:bg-stone-50"
               >
-                Welcome{user?.name ? `, ${user.name}` : ''}
+                Welcome{user?.name ? `, ${user.name}` : ""}
               </Button>
             </Link>
 
