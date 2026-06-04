@@ -92,19 +92,7 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/01_Facade.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [
-      {
-        id: "facade-video-1",
-        type: "video",
-        label: "Watch: Science XPdition Intro",
-        tooltip: "Watch a video about Science XPdition",
-        yaw: 0.5,
-        pitch: -0.1,
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        videoPoster: "",
-        title: "Science XPdition — Virtual Tour Introduction",
-      },
-    ],
+    hotspots: [],
   },
   {
     id: "souvenir",
