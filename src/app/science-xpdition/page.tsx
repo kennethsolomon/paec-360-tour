@@ -1,13 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { sceneGroups } from "@/data/scenes";
 import AppHeader from "@/components/layout/AppHeader";
 
 function ZoneGalleryContent() {
+  const router = useRouter();
+  const [zoomingId, setZoomingId] = useState<string | null>(null);
+
+  const handleCardClick = (id: string, href: string) => {
+    if (zoomingId) return;
+    setZoomingId(id);
+    setTimeout(() => router.push(href), 300);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-stone-950">
       <AppHeader logoHref="/dashboard" />
@@ -38,10 +48,17 @@ function ZoneGalleryContent() {
       <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {sceneGroups.map((group, index) => (
-            <Link
+            <div
               key={group.id}
-              href={`/science-xpdition/tour/${group.firstSceneSlug}`}
-              className="group relative rounded-xl overflow-hidden bg-stone-800 aspect-video cursor-pointer ring-2 ring-transparent hover:ring-orange-500 transition-all"
+              onClick={() =>
+                handleCardClick(
+                  group.id,
+                  `/science-xpdition/tour/${group.firstSceneSlug}`,
+                )
+              }
+              className={`group relative rounded-xl overflow-hidden bg-stone-800 aspect-video cursor-pointer ring-2 ring-transparent hover:ring-orange-500 transition-all duration-300 ${
+                zoomingId === group.id ? "scale-110 z-10 ring-orange-500" : ""
+              }`}
             >
               <Image
                 src={group.thumbnailImage}
@@ -81,7 +98,7 @@ function ZoneGalleryContent() {
                   {group.title}
                 </p>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>
