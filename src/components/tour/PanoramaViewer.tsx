@@ -121,6 +121,14 @@ export default function PanoramaViewer({
       });
 
       viewer.addEventListener("click", (e) => {
+        // Always show coords — useful for placing markers
+        setClickCoords({
+          yaw: Math.round(e.data.yaw * 1000) / 1000,
+          pitch: Math.round(e.data.pitch * 1000) / 1000,
+        });
+        if (coordTimerRef.current) clearTimeout(coordTimerRef.current);
+        coordTimerRef.current = setTimeout(() => setClickCoords(null), 5000);
+
         if (e.data.objects.length > 0) return;
         const currentZoom = viewer.getZoomLevel();
         viewer.animate({
@@ -129,12 +137,6 @@ export default function PanoramaViewer({
           zoom: Math.min(currentZoom + 20, 80),
           speed: "400ms",
         });
-        setClickCoords({
-          yaw: Math.round(e.data.yaw * 1000) / 1000,
-          pitch: Math.round(e.data.pitch * 1000) / 1000,
-        });
-        if (coordTimerRef.current) clearTimeout(coordTimerRef.current);
-        coordTimerRef.current = setTimeout(() => setClickCoords(null), 5000);
       });
 
       // Defer setPanorama to the next paint so the WebGL context is fully
