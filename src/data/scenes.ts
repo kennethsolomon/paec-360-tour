@@ -137,7 +137,19 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/04_Applied_Science01.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [],
+    hotspots: [
+      {
+        id: "applied-science-01-video-1",
+        type: "video",
+        label: "Watch Video",
+        tooltip: "Watch a video about this exhibit",
+        yaw: 1.622,
+        pitch: -0.047,
+        videoUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_REAL_ID",
+        videoPoster: "",
+        title: "Applied Science — Exhibit Video",
+      },
+    ],
   },
   {
     id: "applied-science-02",
