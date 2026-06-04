@@ -101,7 +101,9 @@ export default function PanoramaViewer({
         loadingTxt: "",
         touchmoveTwoFingers: false,
         mousewheelCtrlKey: false,
+        moveInertia: false,
         plugins: [[MarkersPlugin, { markers: [] }]],
+        rendererParameters: { powerPreference: "high-performance" },
       });
 
       viewerRef.current = viewer;
