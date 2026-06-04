@@ -242,6 +242,8 @@ export default function PanoramaViewer({
         }
       }
     };
+    // Sync immediately if the viewer is already ready (handles hotspot-only changes)
+    syncMarkersRef.current();
   }, [scene.hotspots]);
 
   if (error) {
