@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* PAEC Brand Colors */
+    --color-primary: 24 95% 53%; /* Orange #F97316 */
+    --color-secondary: 173 58% 39%; /* Teal #0D9488 */
+    --color-accent: 0 84% 60%; /* Coral/Red #EF4444 */
+
+    /* Backgrounds */
+    --background: 30 43% 98%; /* Warm off-white */
+    --foreground: 20 14% 10%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 10%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 10%;
+
+    /* Primary - Orange */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Teal */
+    --secondary: 173 58% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 30 15% 95%;
+    --muted-foreground: 25 5% 45%;
+
+    /* Accent */
+    --accent: 30 43% 96%;
+    --accent-foreground: 20 14% 10%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border */
+    --border: 24 6% 90%;
+    --input: 24 6% 90%;
+    --ring: 24 95% 53%;
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Chart colors */
+    --chart-1: 24 95% 53%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 280 65% 60%;
+  }
+
+  .dark {
+    --background: 20 14% 8%;
+    --foreground: 30 10% 95%;
+
+    --card: 20 14% 12%;
+    --card-foreground: 30 10% 95%;
+
+    --popover: 20 14% 12%;
+    --popover-foreground: 30 10% 95%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 173 58% 39%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 20 14% 18%;
+    --muted-foreground: 24 6% 65%;
+
+    --accent: 20 14% 18%;
+    --accent-foreground: 30 10% 95%;
+
+    --destructive: 0 63% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 14% 20%;
+    --input: 20 14% 20%;
+    --ring: 24 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* PAEC Button Styles */
+  .btn-primary {
+    @apply bg-primary text-white font-semibold py-3 px-8 rounded-full
+           hover:bg-primary/90 transition-all duration-200
+           shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary border-2 border-primary font-semibold
+           py-3 px-8 rounded-full hover:bg-primary hover:text-white
+           transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-white text-white font-semibold
+           py-3 px-8 rounded-full hover:bg-white hover:text-primary
+           transition-all duration-200;
+  }
+
+  /* Card Styles */
+  .card-attraction {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden
+           hover:shadow-xl transition-all duration-300 hover:-translate-y-1;
+  }
+
+  /* Section Styles */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400;
+  }
+
+  .gradient-hero {
+    @apply bg-gradient-to-br from-orange-500 via-orange-400 to-amber-300;
+  }
+
+  .gradient-dark {
+    @apply bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900;
+  }
+
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-500;
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Photo Sphere Viewer Custom Styles */
+.psv-container {
+  position: absolute !important;
+  inset: 0;
+}
+
+.psv-navbar {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F97316;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EA580C;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: inherit;
+}
