@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import { flushSync } from "react-dom";
 import { Viewer } from "@photo-sphere-viewer/core";
 import { MarkersPlugin } from "@photo-sphere-viewer/markers-plugin";
 import type { Scene, Hotspot } from "@/data/scenes";
@@ -121,10 +122,13 @@ export default function PanoramaViewer({
       });
 
       viewer.addEventListener("click", (e) => {
-        // Always show coords — useful for placing markers
-        setClickCoords({
-          yaw: Math.round(e.data.yaw * 1000) / 1000,
-          pitch: Math.round(e.data.pitch * 1000) / 1000,
+        // Always show coords — useful for placing markers.
+        // flushSync forces React to render immediately inside PSV's non-React event system.
+        flushSync(() => {
+          setClickCoords({
+            yaw: Math.round(e.data.yaw * 1000) / 1000,
+            pitch: Math.round(e.data.pitch * 1000) / 1000,
+          });
         });
         if (coordTimerRef.current) clearTimeout(coordTimerRef.current);
         coordTimerRef.current = setTimeout(() => setClickCoords(null), 5000);
