@@ -196,12 +196,33 @@ export default function PanoramaViewer({
       if (!plugin) return;
       plugin.clearMarkers();
       for (const hotspot of scene.hotspots) {
-        plugin.addMarker({
-          id: hotspot.id,
-          html: buildMarkerHtml(hotspot.type),
-          position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
-          tooltip: { content: hotspot.tooltip, position: "top" },
-        });
+        if (hotspot.type === "video") {
+          // imageLayer renders inside WebGL — zero CSS3D overhead during panning
+          const s = 0.06;
+          plugin.addMarker({
+            id: hotspot.id,
+            imageLayer: "/markers/video-marker.svg",
+            position: [
+              { yaw: hotspot.yaw - s, pitch: hotspot.pitch + s },
+              { yaw: hotspot.yaw + s, pitch: hotspot.pitch + s },
+              { yaw: hotspot.yaw + s, pitch: hotspot.pitch - s },
+              { yaw: hotspot.yaw - s, pitch: hotspot.pitch - s },
+            ] as [
+              { yaw: number; pitch: number },
+              { yaw: number; pitch: number },
+              { yaw: number; pitch: number },
+              { yaw: number; pitch: number },
+            ],
+            tooltip: { content: hotspot.tooltip, position: "top" },
+          });
+        } else {
+          plugin.addMarker({
+            id: hotspot.id,
+            html: buildMarkerHtml(hotspot.type),
+            position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
+            tooltip: { content: hotspot.tooltip, position: "top" },
+          });
+        }
       }
     };
   }, [scene.hotspots]);
