@@ -9,6 +9,31 @@ import type { Scene, Hotspot } from "@/data/scenes";
 import "@photo-sphere-viewer/core/index.css";
 import "@photo-sphere-viewer/markers-plugin/index.css";
 
+// Cache the canvas-generated data URL so it's only drawn once
+let videoMarkerDataUrl: string | null = null;
+function getVideoMarkerDataUrl(): string {
+  if (videoMarkerDataUrl) return videoMarkerDataUrl;
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  // Red circle background
+  ctx.beginPath();
+  ctx.arc(64, 64, 60, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(220, 38, 38, 0.92)";
+  ctx.fill();
+  // White play triangle
+  ctx.beginPath();
+  ctx.moveTo(48, 30);
+  ctx.lineTo(100, 64);
+  ctx.lineTo(48, 98);
+  ctx.closePath();
+  ctx.fillStyle = "white";
+  ctx.fill();
+  videoMarkerDataUrl = canvas.toDataURL("image/png");
+  return videoMarkerDataUrl;
+}
+
 function buildMarkerHtml(type: string): string {
   const icons: Record<string, string> = {
     video:
@@ -218,7 +243,7 @@ export default function PanoramaViewer({
           const s = 0.06;
           plugin.addMarker({
             id: hotspot.id,
-            imageLayer: "/markers/video-marker.svg",
+            imageLayer: getVideoMarkerDataUrl(),
             position: [
               { yaw: hotspot.yaw - s, pitch: hotspot.pitch + s },
               { yaw: hotspot.yaw + s, pitch: hotspot.pitch + s },
