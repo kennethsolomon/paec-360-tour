@@ -95,6 +95,17 @@ export default function PanoramaViewer({
         handleMarkerClick(e.marker.id);
       });
 
+      viewer.addEventListener("click", (e) => {
+        if (e.data.objects.length > 0) return;
+        const currentZoom = viewer.getZoomLevel();
+        viewer.animate({
+          yaw: e.data.yaw,
+          pitch: e.data.pitch,
+          zoom: Math.min(currentZoom + 20, 80),
+          speed: "400ms",
+        });
+      });
+
       // Defer setPanorama to the next paint so the WebGL context is fully
       // initialized. This also means React Strict Mode's synchronous cleanup
       // cancels the RAF before it fires, preventing the destroyed viewer1 from
