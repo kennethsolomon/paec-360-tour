@@ -19,3 +19,20 @@
 - 360 Tour: @photo-sphere-viewer v5 (core + markers + virtual-tour plugins)
 - Build: bun + turbopack (dev)
 - Deploy: Netlify (netlify.toml present)
+
+## [2026-06-04] Panorama Markers + YouTube Video Redirect
+
+**Problem:** Add clickable markers to the 360° panorama that show a thumbnail preview and redirect to a YouTube video.
+
+**Critical gap discovered:** `PanoramaViewer` initializes `MarkersPlugin` with `markers: []` but never calls `addMarker()`/`clearMarkers()` — no `useEffect` syncs `scene.hotspots` to PSV. All 17 scenes have empty `hotspots: []`. The full pipeline (VideoHotspot type → VideoModal component → modal state in TourPage) already exists but is disconnected.
+
+**Decision:** Approach A — fix hotspot sync gap + update VideoModal with thumbnail + "Watch on YouTube" redirect.
+
+**Approach:**
+1. `PanoramaViewer.tsx` — add `useEffect` watching `scene.hotspots` that calls `markersPlugin.clearMarkers()` then `addMarker()` for each hotspot, using the existing `.marker-{type}` CSS classes
+2. `VideoModal.tsx` — replace placeholder with `videoPoster` thumbnail image, video title, and a "Watch on YouTube" button (`window.open(url, '_blank')`)
+3. `scenes.ts` — add one sample `VideoHotspot` to the `facade` scene as a demo
+
+**Open questions:**
+- YouTube iframe embed (Approach B) deferred — some videos block embedding; new-tab redirect is more reliable
+- `videoPoster` field already exists on `VideoHotspot` for the thumbnail image

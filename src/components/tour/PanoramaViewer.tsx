@@ -8,6 +8,21 @@ import type { Scene, Hotspot } from "@/data/scenes";
 import "@photo-sphere-viewer/core/index.css";
 import "@photo-sphere-viewer/markers-plugin/index.css";
 
+function buildMarkerHtml(type: string): string {
+  const icons: Record<string, string> = {
+    video:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="5,3 19,12 5,21"/></svg>',
+    info: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><circle cx="12" cy="8" r="1.5"/><rect x="11" y="11" width="2" height="8" rx="1"/></svg>',
+    navigation:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2l-5 20 5-3 5 3z"/></svg>',
+    audio:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>',
+    quiz: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>',
+  };
+  const cssClass = type === "navigation" ? "marker-nav" : `marker-${type}`;
+  return `<div class="marker-wrapper"><div class="${cssClass}">${icons[type] ?? icons.info}</div></div>`;
+}
+
 interface PanoramaViewerProps {
   scene: Scene;
   onNavigate: (targetSlug: string) => void;
@@ -29,6 +44,7 @@ export default function PanoramaViewer({
 }: PanoramaViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Viewer | null>(null);
+  const markersPluginRef = useRef<MarkersPlugin | null>(null);
   const onReadyRef = useRef(onReady);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -69,6 +85,11 @@ export default function PanoramaViewer({
     ],
   );
 
+  const handleMarkerClickRef = useRef(handleMarkerClick);
+  useEffect(() => {
+    handleMarkerClickRef.current = handleMarkerClick;
+  }, [handleMarkerClick]);
+
   const panoramaRef = useRef<string>(scene.panoramaImage);
 
   // Create viewer once on mount with initial panorama
@@ -90,9 +111,11 @@ export default function PanoramaViewer({
 
       viewerRef.current = viewer;
 
-      const markersPlugin = viewer.getPlugin(MarkersPlugin) as MarkersPlugin;
-      markersPlugin.addEventListener("select-marker", (e) => {
-        handleMarkerClick(e.marker.id);
+      markersPluginRef.current = viewer.getPlugin(
+        MarkersPlugin,
+      ) as MarkersPlugin;
+      markersPluginRef.current.addEventListener("select-marker", (e) => {
+        handleMarkerClickRef.current(e.marker.id);
       });
 
       viewer.addEventListener("click", (e) => {
@@ -116,6 +139,7 @@ export default function PanoramaViewer({
           .setPanorama(panoramaRef.current)
           .then(() => {
             if (!cancelled) {
+              syncMarkersRef.current?.();
               setIsLoading(false);
               onReadyRef.current?.();
             }
@@ -143,7 +167,6 @@ export default function PanoramaViewer({
         viewerRef.current = null;
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Swap panorama when scene changes
@@ -156,6 +179,7 @@ export default function PanoramaViewer({
     viewerRef.current
       .setPanorama(scene.panoramaImage)
       .then(() => {
+        syncMarkersRef.current?.();
         setIsLoading(false);
         onReadyRef.current?.();
       })
@@ -164,6 +188,23 @@ export default function PanoramaViewer({
         setIsLoading(false);
       });
   }, [scene.panoramaImage]);
+
+  const syncMarkersRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    syncMarkersRef.current = () => {
+      const plugin = markersPluginRef.current;
+      if (!plugin) return;
+      plugin.clearMarkers();
+      for (const hotspot of scene.hotspots) {
+        plugin.addMarker({
+          id: hotspot.id,
+          html: buildMarkerHtml(hotspot.type),
+          position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
+          tooltip: { content: hotspot.tooltip, position: "top" },
+        });
+      }
+    };
+  }, [scene.hotspots]);
 
   if (error) {
     return (
