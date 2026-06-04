@@ -11,6 +11,7 @@ export interface InfoHotspot {
   subtitle?: string;
   description: string;
   image?: string;
+  markerImage?: string;
   galleryImages?: string[];
   didYouKnow?: string;
   resourceUrl?: string;
@@ -204,7 +205,20 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/09_Biological_Specimens03.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [],
+    hotspots: [
+      {
+        id: "bio-specimens-03-info-1",
+        type: "info",
+        label: "Biological Specimen Display",
+        tooltip: "Learn about this specimen",
+        yaw: 0,
+        pitch: -0.1,
+        title: "Biological Specimens III",
+        description:
+          "Explore the preserved biological specimens on display in this exhibit area.",
+        markerImage: "/360/09_Biological_Specimens03.jpg",
+      },
+    ],
   },
   {
     id: "biological-specimens-04",
