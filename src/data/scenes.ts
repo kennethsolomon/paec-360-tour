@@ -104,6 +104,7 @@ export const scenes: Scene[] = [
         pitch: -0.1,
         videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         videoPoster: "",
+        markerImage: "/360/01_Facade.jpg",
         title: "Science XPdition — Virtual Tour Introduction",
       },
     ],

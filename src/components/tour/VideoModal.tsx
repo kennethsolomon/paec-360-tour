@@ -60,28 +60,17 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
           )}
         </div>
 
-        {/* Video Info + Watch button */}
-        <div className="p-6 bg-stone-900 border-t border-stone-800 flex items-center justify-between gap-4">
-          <div>
-            <h3
-              className="text-xl font-bold text-white"
-              style={{ fontFamily: "Oswald, sans-serif" }}
-            >
-              {hotspot.title || hotspot.label}
-            </h3>
-            <p className="text-stone-400 text-sm mt-1">
-              Educational Video Content
-            </p>
-          </div>
-          <button
-            onClick={() =>
-              window.open(hotspot.videoUrl, "_blank", "noopener,noreferrer")
-            }
-            className="flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+        {/* Video Info */}
+        <div className="p-6 bg-stone-900 border-t border-stone-800">
+          <h3
+            className="text-xl font-bold text-white"
+            style={{ fontFamily: "Oswald, sans-serif" }}
           >
-            <Play className="w-4 h-4 ml-0.5" />
-            Watch on YouTube
-          </button>
+            {hotspot.title || hotspot.label}
+          </h3>
+          <p className="text-stone-400 text-sm mt-1">
+            Educational Video Content
+          </p>
         </div>
       </div>
     </div>
