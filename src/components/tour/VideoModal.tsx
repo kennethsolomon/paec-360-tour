@@ -62,7 +62,6 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const [ready, setReady] = useState(false);
-  const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -99,7 +98,6 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
             if (cancelled) return;
             if (e.data === window.YT.PlayerState.PLAYING) {
               setPlaying(true);
-              setStarted(true);
               setDuration(playerRef.current?.getDuration() ?? 0);
               tickRef.current = setInterval(() => {
                 setCurrent(playerRef.current?.getCurrentTime() ?? 0);
@@ -183,10 +181,8 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
 
         {/* Player area */}
         <div className="relative aspect-video bg-black group">
-          {/* Wrapper — hidden until video actually starts playing so YouTube's pre-play UI never shows */}
-          <div
-            className={`absolute inset-0 pointer-events-none overflow-hidden [&_iframe]:block [&_iframe]:w-full [&_iframe]:h-full transition-opacity duration-300 ${started ? "opacity-100" : "opacity-0"}`}
-          >
+          {/* Wrapper keeps absolute position after YT replaces inner div with iframe */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden [&_iframe]:block [&_iframe]:w-full [&_iframe]:h-full">
             <div ref={targetRef} className="w-full h-full" />
           </div>
 
