@@ -8,7 +8,15 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
+function getYouTubeEmbedUrl(url: string): string | null {
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+  if (!match) return null;
+  return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
+}
+
 export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
+  const embedUrl = getYouTubeEmbedUrl(hotspot.videoUrl);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
@@ -27,9 +35,17 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Thumbnail or play-icon placeholder */}
+        {/* Embedded video or poster fallback */}
         <div className="aspect-video bg-stone-800 relative overflow-hidden">
-          {hotspot.videoPoster ? (
+          {embedUrl ? (
+            <iframe
+              src={embedUrl}
+              title={hotspot.title || hotspot.label}
+              className="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : hotspot.videoPoster ? (
             <img
               src={hotspot.videoPoster}
               alt={hotspot.title || hotspot.label}

@@ -238,7 +238,14 @@ export default function PanoramaViewer({
       if (!plugin) return;
       plugin.clearMarkers();
       for (const hotspot of scene.hotspots) {
-        if (hotspot.type === "video") {
+        if (hotspot.type === "video" && hotspot.markerImage) {
+          plugin.addMarker({
+            id: hotspot.id,
+            html: `<div class="marker-thumbnail"><img src="${hotspot.markerImage}" alt="${hotspot.label}" /></div>`,
+            position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
+            tooltip: { content: hotspot.tooltip, position: "top" },
+          });
+        } else if (hotspot.type === "video") {
           // imageLayer renders inside WebGL — zero CSS3D overhead during panning
           const s = 0.06;
           plugin.addMarker({

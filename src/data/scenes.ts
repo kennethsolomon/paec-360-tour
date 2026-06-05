@@ -27,6 +27,7 @@ export interface VideoHotspot {
   pitch: number;
   videoUrl: string;
   videoPoster?: string;
+  markerImage?: string;
   title?: string;
 }
 
@@ -207,16 +208,15 @@ export const scenes: Scene[] = [
     initialPitch: 0,
     hotspots: [
       {
-        id: "bio-specimens-03-info-1",
-        type: "info",
-        label: "Biological Specimen Display",
-        tooltip: "Learn about this specimen",
+        id: "bio-specimens-03-video-1",
+        type: "video",
+        label: "Biological Specimens III",
+        tooltip: "Watch the exhibit video",
         yaw: 0,
         pitch: -0.1,
-        title: "Biological Specimens III",
-        description:
-          "Explore the preserved biological specimens on display in this exhibit area.",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         markerImage: "/360/09_Biological_Specimens03.jpg",
+        title: "Biological Specimens III",
       },
     ],
   },
