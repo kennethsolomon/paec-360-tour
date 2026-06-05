@@ -15,7 +15,7 @@
       "yaw": 2.113,
       "pitch": 0.156,
       "title": "Sample Title",
-      "description": "Educational Video Content",
+      "description": "Sample Educational Video Content",
       "tooltip": "Watch a video about Science XPdition",
       "markerImage": "/360/01_Facade.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
@@ -27,6 +27,7 @@
       "title": "Applied Science — Exhibit Video",
       "description": "Educational Video Content",
       "tooltip": "Watch a video about this exhibit",
+      "markerImage": "/360/01_Facade.jpg",
       "videoUrl": "https://www.youtube.com/watch?v=REPLACE_WITH_REAL_ID"
     },
     {
