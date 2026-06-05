@@ -30,6 +30,7 @@ export interface VideoHotspot {
   videoUrl: string;
   videoPoster?: string;
   markerImage?: string;
+  description?: string;
   title?: string;
 }
 
@@ -99,6 +100,7 @@ function hotspotsFor(slug: string): Hotspot[] {
       videoUrl: m.videoUrl,
       markerImage: m.markerImage ?? undefined,
       title: m.title,
+      description: m.description ?? undefined,
     }));
 }
 

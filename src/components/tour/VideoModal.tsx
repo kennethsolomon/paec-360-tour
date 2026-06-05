@@ -280,9 +280,11 @@ export default function VideoModal({ hotspot, onClose }: VideoModalProps) {
           >
             {hotspot.title || hotspot.label}
           </h3>
-          <p className="text-stone-400 text-sm mt-0.5">
-            Educational Video Content
-          </p>
+          {hotspot.description && (
+            <p className="text-stone-400 text-sm mt-0.5">
+              {hotspot.description}
+            </p>
+          )}
         </div>
       </div>
     </div>
