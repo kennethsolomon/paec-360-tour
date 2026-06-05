@@ -238,7 +238,14 @@ export default function PanoramaViewer({
       if (!plugin) return;
       plugin.clearMarkers();
       for (const hotspot of scene.hotspots) {
-        if (hotspot.type === "video") {
+        if (hotspot.type === "video" && hotspot.markerImage) {
+          plugin.addMarker({
+            id: hotspot.id,
+            html: `<div class="marker-thumbnail"><img src="${hotspot.markerImage}" alt="${hotspot.label}" /></div>`,
+            position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
+            tooltip: { content: hotspot.tooltip, position: "top" },
+          });
+        } else if (hotspot.type === "video") {
           // imageLayer renders inside WebGL — zero CSS3D overhead during panning
           const s = 0.06;
           plugin.addMarker({
@@ -255,6 +262,13 @@ export default function PanoramaViewer({
               { yaw: number; pitch: number },
               { yaw: number; pitch: number },
             ],
+            tooltip: { content: hotspot.tooltip, position: "top" },
+          });
+        } else if (hotspot.type === "info" && hotspot.markerImage) {
+          plugin.addMarker({
+            id: hotspot.id,
+            html: `<div class="marker-thumbnail"><img src="${hotspot.markerImage}" alt="${hotspot.label}" /></div>`,
+            position: { yaw: hotspot.yaw, pitch: hotspot.pitch },
             tooltip: { content: hotspot.tooltip, position: "top" },
           });
         } else {
@@ -352,6 +366,26 @@ export default function PanoramaViewer({
           padding: 8px 12px !important;
           font-size: 14px !important;
           backdrop-filter: blur(10px);
+        }
+        .marker-thumbnail {
+          width: 120px;
+          height: 80px;
+          border-radius: 8px;
+          overflow: hidden;
+          border: 2px solid white;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+          cursor: pointer;
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .marker-thumbnail:hover {
+          transform: scale(1.06);
+          box-shadow: 0 6px 28px rgba(0,0,0,0.6);
+        }
+        .marker-thumbnail img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
         }
         /* Hide PSV's native loader — we use our own overlay */
         .psv-loader-container {

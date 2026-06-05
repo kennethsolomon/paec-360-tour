@@ -1,3 +1,5 @@
+import markersConfig from "./markers.json";
+
 export type HotspotType = "info" | "video" | "navigation" | "audio" | "quiz";
 
 export interface InfoHotspot {
@@ -11,6 +13,7 @@ export interface InfoHotspot {
   subtitle?: string;
   description: string;
   image?: string;
+  markerImage?: string;
   galleryImages?: string[];
   didYouKnow?: string;
   resourceUrl?: string;
@@ -26,6 +29,8 @@ export interface VideoHotspot {
   pitch: number;
   videoUrl: string;
   videoPoster?: string;
+  markerImage?: string;
+  description?: string;
   title?: string;
 }
 
@@ -82,6 +87,23 @@ export interface Scene {
   hotspots: Hotspot[];
 }
 
+function hotspotsFor(slug: string): Hotspot[] {
+  return markersConfig.markers
+    .filter((m) => m.scene === slug)
+    .map((m, i) => ({
+      id: `${slug}-video-${i + 1}`,
+      type: "video" as const,
+      label: m.title,
+      tooltip: m.tooltip,
+      yaw: m.yaw,
+      pitch: m.pitch,
+      videoUrl: m.videoUrl,
+      markerImage: m.markerImage ?? undefined,
+      title: m.title,
+      description: m.description ?? undefined,
+    }));
+}
+
 export const scenes: Scene[] = [
   {
     id: "facade",
@@ -92,19 +114,7 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/01_Facade.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [
-      {
-        id: "facade-video-1",
-        type: "video",
-        label: "Watch: Science XPdition Intro",
-        tooltip: "Watch a video about Science XPdition",
-        yaw: 0.5,
-        pitch: -0.1,
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        videoPoster: "",
-        title: "Science XPdition — Virtual Tour Introduction",
-      },
-    ],
+    hotspots: hotspotsFor("facade"),
   },
   {
     id: "souvenir",
@@ -137,19 +147,7 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/04_Applied_Science01.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [
-      {
-        id: "applied-science-01-video-1",
-        type: "video",
-        label: "Watch Video",
-        tooltip: "Watch a video about this exhibit",
-        yaw: 1.622,
-        pitch: -0.047,
-        videoUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_REAL_ID",
-        videoPoster: "",
-        title: "Applied Science — Exhibit Video",
-      },
-    ],
+    hotspots: hotspotsFor("applied-science-01"),
   },
   {
     id: "applied-science-02",
@@ -204,7 +202,7 @@ export const scenes: Scene[] = [
     panoramaImage: "/360/09_Biological_Specimens03.jpg",
     initialYaw: 0,
     initialPitch: 0,
-    hotspots: [],
+    hotspots: hotspotsFor("biological-specimens-03"),
   },
   {
     id: "biological-specimens-04",

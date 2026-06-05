@@ -1,0 +1,44 @@
+{
+  "markers": [
+    {
+      "scene": "facade",
+      "yaw": 0.5,
+      "pitch": -0.1,
+      "title": "Science XPdition — Virtual Tour Introduction",
+      "description": "Educational Video Content",
+      "tooltip": "Watch a video about Science XPdition",
+      "markerImage": "/360/01_Facade.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    },
+    {
+      "scene": "facade",
+      "yaw": 2.113,
+      "pitch": 0.156,
+      "title": "Sample Title",
+      "description": "Sample Educational Video Content",
+      "tooltip": "Watch a video about Science XPdition",
+      "markerImage": "/360/01_Facade.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    },
+    {
+      "scene": "applied-science-01",
+      "yaw": 1.622,
+      "pitch": -0.047,
+      "title": "Applied Science — Exhibit Video",
+      "description": "Educational Video Content",
+      "tooltip": "Watch a video about this exhibit",
+      "markerImage": "/360/01_Facade.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=REPLACE_WITH_REAL_ID"
+    },
+    {
+      "scene": "biological-specimens-03",
+      "yaw": 0,
+      "pitch": -0.1,
+      "title": "Biological Specimens III",
+      "description": "Educational Video Content",
+      "tooltip": "Watch the exhibit video",
+      "markerImage": "/360/09_Biological_Specimens03.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    }
+  ]
+}
