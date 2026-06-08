@@ -41,7 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 # debug artifacts
-*.png
-*.jpg
 canvas-content.txt
 orientation-canvas.txt
