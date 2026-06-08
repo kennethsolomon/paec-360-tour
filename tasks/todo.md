@@ -2,7 +2,7 @@
 
 ## Goal
 
-Add clickable video markers to the 360° panorama. Clicking a marker opens a preview modal showing the video thumbnail and title, with a "Watch on YouTube" button that opens the URL in a new tab.
+Add thumbnail-style image markers to the 360° panorama. A new optional `markerImage` field on `InfoHotspot` renders the marker as a floating photo thumbnail instead of the standard icon button. Clicking it opens the same InfoModal.
 
 ---
 
